@@ -1,0 +1,19 @@
+{
+  "name": "tokenizeart42-mint",
+  "version": "1.0.0",
+  "description": "Upload the artwork to IPFS, mint TokenizeArt42 NFTs and inspect them",
+  "scripts": {
+    "render": "node scripts/render-image.js",
+    "upload": "node scripts/upload-to-ipfs.js",
+    "mint": "node scripts/mint.js",
+    "show": "node scripts/show-nft.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "dotenv": "^18.0.10",
+    "ethers": "^6.17.0"
+  },
+  "private": true
+}

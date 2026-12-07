@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <!-- TokenizeArt 42 — "Orbit 42" by nbilyj -->
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#1d1b4f"/>
+      <stop offset="55%" stop-color="#0d0c2b"/>
+      <stop offset="100%" stop-color="#05040f"/>
+    </radialGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3ef2ff"/>
+      <stop offset="50%" stop-color="#8a7dff"/>
+      <stop offset="100%" stop-color="#ff4fd8"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff4fd8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#3ef2ff" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1.6" fill="#ffffff" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="1000" fill="url(#sky)"/>
+  <rect width="1000" height="1000" fill="url(#dots)"/>
+
+  <!-- Orbits -->
+  <g fill="none" stroke="url(#ring)">
+    <circle cx="500" cy="480" r="400" stroke-width="2" stroke-opacity="0.35"/>
+    <circle cx="500" cy="480" r="330" stroke-width="3" stroke-dasharray="4 14" stroke-opacity="0.6"/>
+    <ellipse cx="500" cy="480" rx="440" ry="150" stroke-width="3" transform="rotate(-24 500 480)" stroke-opacity="0.7"/>
+  </g>
+  <circle cx="98" cy="659" r="12" fill="#3ef2ff" filter="url(#glow)"/>
+  <circle cx="830" cy="200" r="7" fill="#ff4fd8" filter="url(#glow)"/>
+
+  <!-- The number 42 -->
+  <g fill="none" stroke="url(#neon)" stroke-width="72" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)">
+    <path d="M425 300 L265 560 H495 M425 430 V665"/>
+    <path d="M565 380 C565 328 608 300 665 300 C728 300 765 338 765 392 C765 445 730 478 690 512 L575 612 V665 H780"/>
+  </g>
+
+  <!-- Caption -->
+  <g font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#e8e6ff">
+    <text x="500" y="860" font-size="38" letter-spacing="14">ORBIT 42</text>
+    <text x="500" y="910" font-size="20" letter-spacing="6" fill-opacity="0.55">TOKENIZEART · NBILYJ</text>
+  </g>
+</svg>
