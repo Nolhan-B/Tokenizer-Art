@@ -56,9 +56,9 @@ function parseOptions(valueNames, flagNames = [], argv = process.argv.slice(2)) 
   return options;
 }
 
-/** Returns the selected network name (--network, then NETWORK, then bscTestnet). */
+/** Returns the selected network name (--network, then NETWORK, then sepolia). */
 function selectNetwork(options) {
-  const networkName = options.network || process.env.NETWORK || "bscTestnet";
+  const networkName = options.network || process.env.NETWORK || "sepolia";
   if (!NETWORKS[networkName]) {
     fail(`unknown network "${networkName}" (known: ${Object.keys(NETWORKS).join(", ")})`);
   }
