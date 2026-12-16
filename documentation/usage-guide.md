@@ -8,21 +8,14 @@ Everything needed to deploy, mint and display a TokenizeArt 42 NFT from scratch.
 |---|---|---|
 | Node.js ≥ 18 and npm | run Hardhat and the scripts | https://nodejs.org |
 | A **testnet-only** wallet (MetaMask) | owns the contract and pays gas | https://metamask.io |
-| Test BNB | gas on BSC Testnet | https://www.bnbchain.org/en/testnet-faucet (or any free faucet) |
+| Test ETH | gas on Sepolia | any free Sepolia faucet (e.g. https://cloud.google.com/application/web3/faucet/ethereum/sepolia) |
 | A Pinata account and JWT | pin files on IPFS | https://app.pinata.cloud → *API Keys* |
 
 > Use a wallet created **only** for testnets: its private key is stored in local `.env`
 > files. Never use a wallet holding real funds.
 
-**Add BSC Testnet to MetaMask**: *Networks → Add network manually*
-
-| Field | Value |
-|---|---|
-| Network name | BNB Smart Chain Testnet |
-| RPC URL | `https://data-seed-prebsc-1-s1.bnbchain.org:8545` |
-| Chain ID | `97` |
-| Currency symbol | `tBNB` |
-| Block explorer | `https://testnet.bscscan.com` |
+**Sepolia in MetaMask**: it is built in. *Settings → Advanced → Show test networks*, then select
+**Sepolia** (chain id `11155111`, explorer `https://sepolia.etherscan.io`).
 
 Export the private key: *Account details → Show private key*.
 
@@ -42,13 +35,13 @@ cd deployment
 npm install
 npm run compile        # compiles code/TokenizeArt42.sol (deployment/contracts → ../code)
 npm test               # 7 unit tests on a local in-memory chain
-npm run deploy         # deploys on BSC Testnet
+npm run deploy         # deploys on Sepolia
 ```
 
 The deploy script prints the contract address and saves it in
-`deployment/deployments/bscTestnet.json`; the mint scripts read it from there.
+`deployment/deployments/sepolia.json`; the mint scripts read it from there.
 
-Other networks: `npm run deploy:sepolia`, or for a rehearsal on a local chain:
+Other networks: `npm run deploy:bsc` (BSC Testnet), or for a rehearsal on a local chain:
 
 ```bash
 npx hardhat node                                         # terminal 1 (keep it open)
@@ -58,7 +51,7 @@ npx hardhat run scripts/deploy.js --network localhost    # terminal 2
 Optional, publish the verified source on the explorer (needs `ETHERSCAN_API_KEY`):
 
 ```bash
-npx hardhat verify --network bscTestnet <contract address> <owner address>
+npx hardhat verify --network sepolia <contract address> <owner address>
 ```
 
 ## 3. Upload the artwork to IPFS (`mint/`)
@@ -89,7 +82,7 @@ saved in `mint/metadata/ipfs.json`. The generated metadata is in `mint/metadata/
 npm run mint                                   # mints to the owner wallet, with the uploaded URI
 npm run mint -- --to 0xRecipient               # mints to another address
 npm run mint -- --uri ipfs://<CID>             # with an explicit metadata URI
-npm run mint -- --network sepolia              # on another network
+npm run mint -- --network bscTestnet           # on another network
 npm run mint -- --contract 0xContractAddress   # on a specific contract
 ```
 
@@ -114,10 +107,10 @@ npm run show -- --token 1
 Prints the collection, `ownerOf(1)`, `tokenURI(1)`, and the metadata read from IPFS
 (name, **artist**, description, image link). No private key needed.
 
-**In MetaMask**: switch to BSC Testnet → *NFTs* tab → *Import NFT* → contract address and
+**In MetaMask**: switch to Sepolia → *NFTs* tab → *Import NFT* → contract address and
 token id `1`. The image is loaded from IPFS.
 
-**On the explorer**: `https://testnet.bscscan.com/address/<contract>` → *Read Contract* →
+**On the explorer**: `https://sepolia.etherscan.io/address/<contract>` → *Read Contract* →
 `ownerOf` with `tokenId = 1`.
 
 ## 6. Common errors
@@ -125,8 +118,8 @@ token id `1`. The image is loaded from IPFS.
 | Message | Cause / fix |
 |---|---|
 | `PRIVATE_KEY is not set` | create the `.env` file (step 1) |
-| `Deployer has no funds` / `not enough funds` | get test BNB from a faucet |
-| `no deployment found for bscTestnet` | run `npm run deploy` first, or pass `--contract` |
+| `Deployer has no funds` / `not enough funds` | get test ETH from a faucet |
+| `no deployment found for <network>` | run `npm run deploy` first, or pass `--contract` |
 | `contract ABI not found` | run `npm run compile` in `deployment/` |
 | `... is not the contract owner` | only the deployer's key can mint |
 | `the maximum supply of 42 tokens has been reached` | the collection is full |

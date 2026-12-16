@@ -3,7 +3,7 @@
 ## 1. What it is
 
 **TokenizeArt 42** (symbol `TA42`) is a small collection of digital artworks recorded on
-the BNB Smart Chain as **non-fungible tokens** (BEP-721, the BSC version of ERC-721).
+the Ethereum Sepolia testnet as **non-fungible tokens** (ERC-721, also called BEP-721 on BNB Smart Chain).
 
 Its first piece, **"Orbit 42"** by **nbilyj**, shows a chrome 42 in front of a retro sunset,
 above a neon grid: a nod to 42, *the answer to life, the universe and everything*, and to
@@ -24,7 +24,7 @@ For this collection, one token =
   (title, artist, description) and links to the image, also on IPFS.
 
 ```
- BSC Testnet (contract)                 IPFS
+ Sepolia (contract)                     IPFS
  ┌──────────────────────────┐          ┌──────────────────────────────┐
  │ token #1                 │          │ metadata JSON                │
  │  owner    = 0xAbc…       │          │  name   : "Orbit 42"         │
@@ -63,7 +63,7 @@ a wallet, transferred or sold, and its history is public and cannot be falsified
 
 | Item | Choice |
 |---|---|
-| Blockchain | BNB Smart Chain Testnet (chain id 97); Sepolia as fallback |
+| Blockchain | Ethereum Sepolia testnet (chain id 11155111); BSC Testnet also supported |
 | Standard | BEP-721 / ERC-721 with URI storage |
 | Language | Solidity 0.8.28, OpenZeppelin Contracts v5 |
 | Tooling | Hardhat (compile, test, deploy), ethers.js v6 (mint, read) |

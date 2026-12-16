@@ -1,7 +1,7 @@
 // Deploys the TokenizeArt42 contract and saves its address in
 // deployment/deployments/<network>.json so the mint scripts can find it.
 //
-// Usage: npx hardhat run scripts/deploy.js --network bscTestnet
+// Usage: npx hardhat run scripts/deploy.js --network sepolia
 const fs = require("fs");
 const path = require("path");
 const hre = require("hardhat");

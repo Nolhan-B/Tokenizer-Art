@@ -1,6 +1,6 @@
 # TokenizeArt 42 — *Orbit 42*
 
-A BEP-721 non-fungible token collection deployed on the **BNB Smart Chain Testnet**,
+An ERC-721 non-fungible token collection (the standard is called BEP-721 on BNB Chain) deployed on the **Ethereum Sepolia testnet**,
 whose first artwork, **"Orbit 42"**, is created by **nbilyj**.
 
 <p align="center"><img src="mint/assets/nft42.png" width="360" alt="Orbit 42"></p>
@@ -9,17 +9,22 @@ whose first artwork, **"Orbit 42"**, is created by **nbilyj**.
 
 | | |
 |---|---|
-| Network | BNB Smart Chain **Testnet** (chain id `97`) |
-| Contract address | `TO_FILL_AFTER_DEPLOYMENT` |
-| Token | `#1` — *Orbit 42* |
-| Owner of token #1 | `TO_FILL_AFTER_MINT` |
-| Token URI | `ipfs://TO_FILL_AFTER_UPLOAD` |
-| Explorer | `https://testnet.bscscan.com/address/<contract address>` |
+| Network | Ethereum **Sepolia** testnet (chain id `11155111`) |
+| Contract address | [`0xb7809E426F1D9Ad4983752c70F61710c5eE8cf60`](https://sepolia.etherscan.io/address/0xb7809E426F1D9Ad4983752c70F61710c5eE8cf60) |
+| Contract owner | `0xA78Fff416d631179Be08f624488562e0c6956232` |
+| Token `#1` — *Orbit 42* (metadata + image on IPFS) | owner: `0xA78Fff416d631179Be08f624488562e0c6956232` |
+| Token URI of `#1` | `ipfs://bafkreiblfuhcxngiin7boeppyupu6gjp65kc3ls5rtqz4txk7flejgisca` |
+| Token `#2` — *Orbit 42* (bonus: metadata + image **on-chain**) | owner: `0xA78Fff416d631179Be08f624488562e0c6956232` |
+| Deployment tx | [`0xccec15cc506ba3438aee6182dc8c729b2a877957e09c4b5696e9005f0cb02c58`](https://sepolia.etherscan.io/tx/0xccec15cc506ba3438aee6182dc8c729b2a877957e09c4b5696e9005f0cb02c58) |
+| Mint tx `#1` | [`0x3049c43e758c7ae96d9a19f15e138fed2fd73f61b99fb59aeed1e1f7840eef78`](https://sepolia.etherscan.io/tx/0x3049c43e758c7ae96d9a19f15e138fed2fd73f61b99fb59aeed1e1f7840eef78) |
+| Mint tx `#2` | [`0x6dab7c385d9f868909d413eacfef4e205ca67da969f5323675baee6a93c10e78`](https://sepolia.etherscan.io/tx/0x6dab7c385d9f868909d413eacfef4e205ca67da969f5323675baee6a93c10e78) |
+| Explorer | [https://sepolia.etherscan.io/address/0xb7809E426F1D9Ad4983752c70F61710c5eE8cf60](https://sepolia.etherscan.io/address/0xb7809E426F1D9Ad4983752c70F61710c5eE8cf60) |
+| NFT pages | [`#1`](https://sepolia.etherscan.io/nft/0xb7809E426F1D9Ad4983752c70F61710c5eE8cf60/1) · [`#2`](https://sepolia.etherscan.io/nft/0xb7809E426F1D9Ad4983752c70F61710c5eE8cf60/2) |
 
 Check the owner at any time (read-only, no key needed):
 
 ```bash
-cd mint && npm install && npm run show -- --token 1
+cd mint && npm install && npm run show -- --token 1   # ownerOf(1) + metadata
 ```
 
 ## Repository layout
@@ -33,14 +38,14 @@ cd mint && npm install && npm run show -- --token 1
 
 ## Choices and reasons
 
-### Blockchain: BNB Smart Chain (BSC) Testnet
-- The subject is a partnership with BNB Chain and suggests the BSC Testnet.
-- BSC is **EVM-compatible**: the same Solidity code, tools (Hardhat, ethers.js, MetaMask)
-  and standard (BEP-721 = ERC-721) as Ethereum, which are the most documented in Web3.
-- Very low fees and ~3 s blocks: deploying and minting during the defense is fast.
-- A **testnet** is used so no real money is ever involved (test BNB from a faucet).
-- The config also contains **Ethereum Sepolia** as a fallback network, should the BSC
-  faucet or RPC be unavailable; nothing else changes.
+### Blockchain: Ethereum Sepolia testnet
+- The subject lets us use any public testnet and any free faucet, and BSC Testnet is only
+  given as an example. Sepolia is the reference Ethereum testnet: stable RPCs, Etherscan
+  explorer, native MetaMask support and easy-to-find free test ETH.
+- It is **EVM-compatible**, like BNB Smart Chain: the same Solidity code, tools (Hardhat,
+  ethers.js, MetaMask) and token standard (ERC-721, called **BEP-721** on BSC) work on both.
+  The contract can be redeployed on BSC Testnet without any change (`npm run deploy:bsc`).
+- A **testnet** is used so no real money is ever involved.
 
 ### Language: Solidity
 - Solidity is the native language of EVM chains (BSC, Ethereum…), so it is the natural
@@ -55,10 +60,12 @@ cd mint && npm install && npm run show -- --token 1
   which makes the defense reproducible. Remix was not chosen because it is manual and
   hard to version in a repository.
 
-### Standard: BEP-721 (ERC-721)
+### Standard: ERC-721 (BEP-721 on BNB Chain)
 - `ERC721URIStorage`: each token stores its own metadata URI.
 - `Ownable`: only the contract owner (the deployer) can mint.
 - Supply capped at **42** tokens.
+- Bonus: `mintOnChain` stores the metadata and the SVG image **inside the contract** (token `#2`),
+  with no external storage.
 
 ### Storage: IPFS (Pinata)
 - The subject requires the image to be stored on a distributed registry: the image **and**
@@ -85,6 +92,7 @@ Standard OpenSea/MetaMask JSON: `name` = **"Orbit 42"** (contains 42 and a title
 cd deployment && npm install && npm test && npm run deploy
 # 2. Upload the artwork + metadata to IPFS, then mint (needs mint/.env)
 cd ../mint && npm install && npm run upload && npm run mint
+npm run mint -- --onchain   # bonus: token with on-chain metadata + image
 # 3. Show owner and metadata
 npm run show -- --token 1
 ```

@@ -96,8 +96,8 @@ contract TokenizeArt42 is ERC721URIStorage, Ownable {
         if (!_isOnChain[tokenId]) return super.tokenURI(tokenId);
 
         string memory json = string.concat(
-            '{"name":"Orbit 42","artist":"', ARTIST,
-            '","description":"Orbit 42, stored entirely on-chain.","image":"data:image/svg+xml;base64,',
+            '{"name":"Vaporwave 42","artist":"', ARTIST,
+            '","description":"Vaporwave 42, stored entirely on-chain.","image":"data:image/svg+xml;base64,',
             Base64.encode(bytes(SVG)),
             '"}'
         );
