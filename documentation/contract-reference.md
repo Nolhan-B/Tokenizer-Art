@@ -16,6 +16,8 @@ Inherits: `ERC721URIStorage` (→ `ERC721`), `Ownable` from OpenZeppelin Contrac
 |---|---|---|
 | `constructor(address initialOwner)` | deploy | Sets the collection name/symbol and the owner allowed to mint. |
 | `mint(address recipient, string metadataURI) → uint256` | **owner only** | Creates the next token, gives it to `recipient`, stores its metadata URI, emits `ArtworkMinted`. Reverts on empty URI, full supply, zero/invalid recipient. |
+| `mintOnChain(address recipient) → uint256` | **owner only** | Creates the next token with metadata and SVG image stored in the contract (bonus). |
+| `tokenURI(uint256 tokenId) → string` | view | Returns the `ipfs://` URI, or a `data:` URI for on-chain tokens. |
 | `totalMinted() → uint256` | view | Number of tokens minted so far. |
 | `MAX_SUPPLY() → uint256` | view | `42`. |
 | `ARTIST() → string` | view | `"nbilyj"`. |

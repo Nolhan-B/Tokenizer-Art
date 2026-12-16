@@ -5,9 +5,12 @@
 **TokenizeArt 42** (symbol `TA42`) is a small collection of digital artworks recorded on
 the BNB Smart Chain as **non-fungible tokens** (BEP-721, the BSC version of ERC-721).
 
-Its first piece, **"Orbit 42"** by **nbilyj**, shows the number 42 in neon light, orbited by
-two small worlds: a nod to 42, *the answer to life, the universe and everything*, and to
+Its first piece, **"Orbit 42"** by **nbilyj**, shows a chrome 42 in front of a retro sunset,
+above a neon grid: a nod to 42, *the answer to life, the universe and everything*, and to
 the school where the project was made.
+
+It can be minted with its metadata on IPFS (`mint`) or fully on-chain, image included
+(`mintOnChain`).
 
 ## 2. What an NFT is, here
 

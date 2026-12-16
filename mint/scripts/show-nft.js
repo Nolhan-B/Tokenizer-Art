@@ -8,8 +8,13 @@ const {
   getContractAddress, getContract, ipfsToHttp, describeError,
 } = require("./common");
 
+/** On-chain data: URIs are very long: only show their beginning. */
+function shorten(uri) {
+  return uri.startsWith("data:") ? `${uri.slice(0, 60)}... (stored on-chain)` : uri;
+}
+
 async function main() {
-  const options = parseOptions();
+  const options = parseOptions(["network", "token", "contract"]);
   const networkName = selectNetwork(options);
   const contractAddress = getContractAddress(options, networkName);
   const nft = await getContract(contractAddress, getProvider(networkName));
@@ -29,7 +34,7 @@ async function main() {
   console.log(`Total minted   : ${totalMinted}`);
   console.log(`\nToken #${tokenId}`);
   console.log(`  ownerOf      : ${tokenOwner}`);
-  console.log(`  tokenURI     : ${tokenURI}`);
+  console.log(`  tokenURI     : ${shorten(tokenURI)}`);
 
   const response = await fetch(ipfsToHttp(tokenURI));
   if (!response.ok) fail(`cannot download metadata (${response.status})`);
@@ -37,8 +42,8 @@ async function main() {
   console.log(`  name         : ${metadata.name}`);
   console.log(`  artist       : ${metadata.artist}`);
   console.log(`  description  : ${metadata.description}`);
-  console.log(`  image        : ${metadata.image}`);
-  console.log(`  image (http) : ${ipfsToHttp(metadata.image)}`);
+  console.log(`  image        : ${shorten(metadata.image)}`);
+  if (metadata.image.startsWith("ipfs://")) console.log(`  image (http) : ${ipfsToHttp(metadata.image)}`);
 
   const explorer = NETWORKS[networkName].explorer;
   if (explorer) console.log(`  explorer     : ${explorer}/nft/${contractAddress}/${tokenId}`);
