@@ -15,5 +15,8 @@
     "dotenv": "^18.0.10",
     "ethers": "^6.17.0"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "hardhat": "^3.25.0"
+  }
 }
