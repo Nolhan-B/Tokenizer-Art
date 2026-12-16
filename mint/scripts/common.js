@@ -34,23 +34,31 @@ function fail(message) {
   process.exit(1);
 }
 
-/** Parses "--name value" pairs from the command line into an object. */
-function parseOptions(argv = process.argv.slice(2)) {
+/**
+ * Parses the command line. `valueNames` expect a value ("--to 0x..."),
+ * `flagNames` do not ("--onchain"). Anything else is refused.
+ */
+function parseOptions(valueNames, flagNames = [], argv = process.argv.slice(2)) {
   const options = {};
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (!arg.startsWith("--")) fail(`unexpected argument "${arg}"`);
+    const name = arg.slice(2);
+    if (arg.startsWith("--") && flagNames.includes(name)) {
+      options[name] = true;
+      continue;
+    }
+    if (!arg.startsWith("--") || !valueNames.includes(name)) fail(`unknown argument "${arg}"`);
     const value = argv[i + 1];
     if (value === undefined || value.startsWith("--")) fail(`missing value for ${arg}`);
-    options[arg.slice(2)] = value;
+    options[name] = value;
     i++;
   }
   return options;
 }
 
-/** Returns the selected network name (--network, then NETWORK, then bscTestnet). */
+/** Returns the selected network name (--network, then NETWORK, then sepolia). */
 function selectNetwork(options) {
-  const networkName = options.network || process.env.NETWORK || "bscTestnet";
+  const networkName = options.network || process.env.NETWORK || "sepolia";
   if (!NETWORKS[networkName]) {
     fail(`unknown network "${networkName}" (known: ${Object.keys(NETWORKS).join(", ")})`);
   }

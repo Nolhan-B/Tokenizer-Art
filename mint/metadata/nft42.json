@@ -1,0 +1,24 @@
+{
+  "name": "Vaporwave 42",
+  "description": "Vaporwave 42 — a chrome 42 in front of a retro sunset. Artwork of the TokenizeArt 42 collection, made by nbilyj at 42.",
+  "image": "ipfs://bafkreihkzbuyygo257r63qq5vgaxnt7wvofko5ooqtdcpitdjih5dyr6aq",
+  "artist": "nbilyj",
+  "attributes": [
+    {
+      "trait_type": "Artist",
+      "value": "nbilyj"
+    },
+    {
+      "trait_type": "Title",
+      "value": "Vaporwave 42"
+    },
+    {
+      "trait_type": "Collection",
+      "value": "TokenizeArt 42"
+    },
+    {
+      "trait_type": "Palette",
+      "value": "Synthwave sunset"
+    }
+  ]
+}
