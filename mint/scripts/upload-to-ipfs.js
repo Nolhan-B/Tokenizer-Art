@@ -42,15 +42,15 @@ async function uploadToPinata(fileName, content, mimeType) {
 /** Builds the ERC-721 metadata JSON (OpenSea / MetaMask compatible format). */
 function buildMetadata(imageCid) {
   return {
-    name: "Orbit 42",
+    name: "Vaporwave 42",
     description:
-      "Orbit 42 — a chrome 42 in front of a retro sunset. " +
+      "Vaporwave 42 — a chrome 42 in front of a retro sunset. " +
       "Artwork of the TokenizeArt 42 collection, made by nbilyj at 42.",
     image: `ipfs://${imageCid}`,
     artist: ARTIST_LOGIN,
     attributes: [
       { trait_type: "Artist", value: ARTIST_LOGIN },
-      { trait_type: "Title", value: "Orbit 42" },
+      { trait_type: "Title", value: "Vaporwave 42" },
       { trait_type: "Collection", value: "TokenizeArt 42" },
       { trait_type: "Palette", value: "Synthwave sunset" },
     ],
