@@ -96,6 +96,15 @@ npm run mint -- --contract 0xContractAddress   # on a specific contract
 The script checks that the wallet is the contract owner, sends the transaction, waits for
 the confirmation and prints the new token id and its `ownerOf`.
 
+### On-chain mint (bonus)
+
+```bash
+npm run mint -- --onchain
+npm run show -- --token 2
+```
+
+The metadata and the SVG image are stored in the contract itself: no IPFS needed.
+
 ## 5. Show the NFT, its metadata and its owner
 
 ```bash

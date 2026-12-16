@@ -68,4 +68,21 @@ describe("TokenizeArt42", function () {
     const { nft } = await deployFixture();
     await expect(nft.ownerOf(99)).to.be.revertedWithCustomError(nft, "ERC721NonexistentToken");
   });
+
+  it("stores metadata and image on-chain with mintOnChain", async function () {
+    const { nft, alice } = await deployFixture();
+    await nft.mintOnChain(alice.address);
+    const decode = (uri) => Buffer.from(uri.split(",")[1], "base64").toString();
+    const metadata = JSON.parse(decode(await nft.tokenURI(1)));
+    expect(metadata.name).to.equal("Orbit 42");
+    expect(metadata.artist).to.equal("nbilyj");
+    expect(decode(metadata.image)).to.match(/^<svg .*<\/svg>$/);
+    expect(await nft.ownerOf(1)).to.equal(alice.address);
+  });
+
+  it("refuses mintOnChain by anyone but the owner", async function () {
+    const { nft, alice } = await deployFixture();
+    await expect(nft.connect(alice).mintOnChain(alice.address))
+      .to.be.revertedWithCustomError(nft, "OwnableUnauthorizedAccount");
+  });
 });

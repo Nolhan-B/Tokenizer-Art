@@ -1,6 +1,7 @@
 // Mints a TokenizeArt42 NFT. Must be run with the contract owner's key.
 //
-// Usage: npm run mint -- [--network bscTestnet] [--to <address>] [--uri ipfs://<CID>] [--contract <address>]
+// Usage: npm run mint -- [--onchain]  (image and metadata stored in the contract)
+//        npm run mint -- [--network bscTestnet] [--to <address>] [--uri ipfs://<CID>] [--contract <address>]
 //   --to       recipient of the NFT (default: the owner wallet itself)
 //   --uri      metadata URI (default: tokenURI saved by upload-to-ipfs.js)
 //   --contract contract address (default: deployment/deployments/<network>.json)
@@ -21,7 +22,8 @@ function readUploadedTokenURI() {
 }
 
 async function main() {
-  const options = parseOptions();
+  const options = parseOptions(["network", "to", "uri", "contract"], ["onchain"]);
+  if (options.onchain && options.uri) fail("--onchain and --uri cannot be used together");
   const networkName = selectNetwork(options);
   const ownerWallet = getOwnerWallet(getProvider(networkName));
   const contractAddress = getContractAddress(options, networkName);
@@ -29,7 +31,8 @@ async function main() {
 
   const recipient = options.to || ownerWallet.address;
   if (!ethers.isAddress(recipient)) fail(`"${recipient}" is not a valid recipient address`);
-  const tokenURI = options.uri || readUploadedTokenURI();
+  const tokenURI = options.onchain ? "on-chain" : options.uri || readUploadedTokenURI();
+  if (!options.onchain && !/^ipfs:\/\/\S+$/.test(tokenURI)) fail(`"${tokenURI}" is not an ipfs://<CID> URI`);
 
   // Check permissions before sending, to give a clear message instead of a failed transaction.
   const contractOwner = await nft.owner();
@@ -42,7 +45,9 @@ async function main() {
   console.log(`Recipient : ${recipient}`);
   console.log(`Token URI : ${tokenURI}`);
 
-  const tx = await nft.mint(recipient, tokenURI);
+  const tx = options.onchain
+    ? await nft.mintOnChain(recipient)
+    : await nft.mint(recipient, tokenURI);
   console.log(`\nTransaction sent: ${tx.hash} (waiting for confirmation...)`);
   const receipt = await tx.wait();
 

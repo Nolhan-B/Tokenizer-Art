@@ -44,15 +44,15 @@ function buildMetadata(imageCid) {
   return {
     name: "Orbit 42",
     description:
-      "Orbit 42 — the number 42 in neon, orbited by two small worlds. " +
-      "First artwork of the TokenizeArt 42 collection, made by nbilyj at 42.",
+      "Orbit 42 — a chrome 42 in front of a retro sunset. " +
+      "Artwork of the TokenizeArt 42 collection, made by nbilyj at 42.",
     image: `ipfs://${imageCid}`,
     artist: ARTIST_LOGIN,
     attributes: [
       { trait_type: "Artist", value: ARTIST_LOGIN },
       { trait_type: "Title", value: "Orbit 42" },
       { trait_type: "Collection", value: "TokenizeArt 42" },
-      { trait_type: "Palette", value: "Neon cyan / magenta" },
+      { trait_type: "Palette", value: "Synthwave sunset" },
     ],
   };
 }
