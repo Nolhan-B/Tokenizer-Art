@@ -74,7 +74,7 @@ describe("TokenizeArt42", function () {
     await nft.mintOnChain(alice.address);
     const decode = (uri) => Buffer.from(uri.split(",")[1], "base64").toString();
     const metadata = JSON.parse(decode(await nft.tokenURI(1)));
-    expect(metadata.name).to.equal("Orbit 42");
+    expect(metadata.name).to.equal("Vaporwave 42");
     expect(metadata.artist).to.equal("nbilyj");
     expect(decode(metadata.image)).to.match(/^<svg .*<\/svg>$/);
     expect(await nft.ownerOf(1)).to.equal(alice.address);
