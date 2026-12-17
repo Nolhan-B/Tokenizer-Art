@@ -1,7 +1,7 @@
 # TokenizeArt 42 — *Orbit 42*
 
 An ERC-721 non-fungible token collection (the standard is called BEP-721 on BNB Chain) deployed on the **Ethereum Sepolia testnet**,
-whose first artwork, **"Orbit 42"**, is created by **nbilyj**.
+whose first artwork, **"Orbit 42"**, is created by me, **nbilyj**.
 
 <p align="center"><img src="mint/assets/nft42.png" width="360" alt="Orbit 42"></p>
 
